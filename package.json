@@ -1,0 +1,26 @@
+{
+  "name": "@conordobbs/notion-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for the Notion API. Search workspace, read + create pages + database rows, query databases — from Claude Desktop, Cursor, or any MCP-compatible client.",
+  "license": "MIT",
+  "author": "Conor Dobbs",
+  "type": "module",
+  "bin": { "notion-mcp-server": "build/index.js" },
+  "main": "build/index.js",
+  "files": ["build", "README.md", "LICENSE", ".env.example"],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', 0o755)\"",
+    "start": "node build/index.js",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": { "node": ">=18" }
+}
